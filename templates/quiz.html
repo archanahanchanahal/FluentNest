@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>English Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f0f4ff;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-box {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .question {
+            margin-bottom: 25px;
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .option {
+            margin-bottom: 6px;
+        }
+
+        .submit-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .score {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📝 English Quiz</h2>
+
+<form method="POST">
+    <div class="quiz-box">
+
+        {% for q in questions %}
+        <div class="question">
+            <p>{{ loop.index }}. {{ q[1] }}</p>
+
+            <div class="option">
+                <input type="radio" name="{{ q[0] }}" value="option1" required>
+                {{ q[2] }}
+            </div>
+
+            <div class="option">
+                <input type="radio" name="{{ q[0] }}" value="option2">
+                {{ q[3] }}
+            </div>
+
+            <div class="option">
+                <input type="radio" name="{{ q[0] }}" value="option3">
+                {{ q[4] }}
+            </div>
+
+            <div class="option">
+                <input type="radio" name="{{ q[0] }}" value="option4">
+                {{ q[5] }}
+            </div>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="submit-btn">Submit Quiz</button>
+
+    </div>
+</form>
+
+{% if score is not none %}
+    <div class="score">
+        🎉 Your Score: {{ score }} / {{ questions|length }}
+    </div>
+{% endif %}
+
+<a href="/student_dashboard" class="back">← Back to Dashboard</a>
+
+</body>
+</html>

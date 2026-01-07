@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard | Learn English</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f3f8ff;
+            padding: 25px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: #333;
+        }
+
+        /* Vocabulary */
+        .word {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .word span {
+            font-size: 16px;
+        }
+
+        .speak-btn {
+            background: #38ef7d;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Doubt */
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            resize: none;
+            margin-bottom: 12px;
+        }
+
+        .send-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #11998e;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .logout {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #11998e;
+            font-weight: 600;
+        }
+    </style>
+
+    <script>
+        function speak(word) {
+            let speech = new SpeechSynthesisUtterance(word);
+            speech.lang = "en-US";
+            window.speechSynthesis.speak(speech);
+        }
+    </script>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Welcome Student 😊</h1>
+        <p>Learn English easily from Kannada</p>
+    </div>
+
+    <!-- Vocabulary Section -->
+    <div class="section">
+    <h2>📘 Vocabulary</h2>
+
+    {% if words %}
+        {% for w in words %}
+            <div class="word">
+                <span>{{ w[0] }} → <strong>{{ w[1] }}</strong></span>
+                <button class="speak-btn" onclick="speak('{{ w[1] }}')">🔊</button>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No vocabulary added yet.</p>
+    {% endif %}
+</div>
+<a href="/quiz" class="send-btn">📝 Take Quiz</a>
+<br>
+<br>
+<br>
+<a href="/my_scores" class="send-btn">📊 My Quiz Scores</a>
+<br>
+<br>
+<br>
+<a href="/materials" class="send-btn">📚 Learning Materials</a>
+<br>
+<br>
+
+    <!-- Ask Doubt Section -->
+    <div class="section">
+    <h2>❓ Ask a Doubt</h2>
+
+    <form method="POST" action="/ask_doubt">
+        <textarea name="question" placeholder="Write your doubt here..." required></textarea>
+        <button class="send-btn">Send to Teacher</button>
+    </form>
+</div>
+<div class="section">
+    <h2>📩 Teacher Replies</h2>
+
+    {% if doubts %}
+        {% for d in doubts %}
+            <div class="word">
+                <span>
+                    <strong>Q:</strong> {{ d[0] }} <br>
+                    <strong>Reply:</strong>
+                    {% if d[1] %}
+                        {{ d[1] }}
+                    {% else %}
+                        ⏳ Not answered yet
+                    {% endif %}
+                </span>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No doubts asked yet.</p>
+    {% endif %}
+</div>
+
+
+
+    <a href="/logout">← Logout</a>
+
+
+</body>
+</html>

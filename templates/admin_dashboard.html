@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | Learn English</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f2f4f8;
+            padding: 30px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            padding: 25px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            font-size: 20px;
+            margin-bottom: 18px;
+            color: #333;
+        }
+
+        /* Upload */
+        .upload-box input {
+            margin-bottom: 12px;
+        }
+
+        .upload-box button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: #2575fc;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Create Student */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .create-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Doubts */
+        .doubt {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .doubt p {
+            margin-bottom: 10px;
+        }
+
+        .doubt textarea {
+            width: 100%;
+            height: 60px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            resize: none;
+        }
+
+        .doubt button {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 8px;
+            background: #6a11cb;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Logout */
+        .logout {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #2575fc;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Admin Dashboard 👨‍🏫</h1>
+        <p>Create student accounts, upload materials & clear doubts</p>
+    </div>
+
+    <!-- Create Student Account -->
+    <div class="section">
+    <h2>👩‍🎓 Create Student Account</h2>
+
+    <form method="POST" action="/create_student">
+
+        <div class="form-group">
+            <label>Student Name</label>
+            <input type="text" name="student_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Username / Student ID</label>
+            <input type="text" name="username" required>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" required>
+        </div>
+
+        <button class="create-btn">Create Account</button>
+
+    </form>
+</div>
+<div class="section">
+    <h2>📘 Add Vocabulary</h2>
+
+    <form method="POST" action="/add_vocabulary">
+
+        <div class="form-group">
+            <label>Kannada Word</label>
+            <input type="text" name="kannada" placeholder="ಉದಾ: ಸಂತೋಷ" required>
+        </div>
+
+        <div class="form-group">
+            <label>English Meaning</label>
+            <input type="text" name="english" placeholder="Example: Happy" required>
+        </div>
+
+        <button class="create-btn">Add Word</button>
+    </form>
+</div>
+<div class="section">
+    <h2>📝 Add Quiz Question</h2>
+
+    <form method="POST" action="/add_quiz">
+        <div class="form-group">
+            <label>Question</label>
+            <input type="text" name="question" required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 1</label>
+            <input type="text" name="option1" required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 2</label>
+            <input type="text" name="option2" required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 3</label>
+            <input type="text" name="option3" required>
+        </div>
+
+        <div class="form-group">
+            <label>Option 4</label>
+            <input type="text" name="option4" required>
+        </div>
+
+        <div class="form-group">
+            <label>Correct Option (option1 / option2 / option3 / option4)</label>
+            <input type="text" name="correct" placeholder="option2" required>
+        </div>
+
+        <button class="create-btn">Add Question</button>
+    </form>
+</div>
+
+
+
+    <!-- Upload Section -->
+    <div class="section">
+    <h2>📤 Upload Learning Material</h2>
+
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" required><br><br>
+        <button class="create-btn">Upload</button>
+    </form>
+</div>
+
+
+    <!-- Doubts Section -->
+    <div class="section">
+    <h2>❓ Student Doubts</h2>
+
+    {% for doubt in doubts %}
+    <div class="doubt">
+        <p><strong>Student:</strong> {{ doubt[1] }}</p>
+        <p><strong>Question:</strong> {{ doubt[2] }}</p>
+
+        <form method="POST" action="/reply_doubt/{{ doubt[0] }}">
+            <textarea name="reply" placeholder="Type your reply here...">{{ doubt[3] }}</textarea>
+            <button>Reply</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+
+
+    <a href="/logout">← Logout</a>
+
+
+</body>
+</html>

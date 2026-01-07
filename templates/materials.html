@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learning Materials</title>
+    <style>
+        body { font-family: Segoe UI; background:#f4f7ff; padding:30px; }
+        h2 { margin-top:25px; }
+        a { display:block; margin-bottom:8px; }
+    </style>
+</head>
+<body>
+
+<h1>📚 Learning Materials</h1>
+
+<h2>📄 PDFs</h2>
+{% for f in pdfs %}
+<a href="/uploads/pdfs/{{ f }}" target="_blank">{{ f }}</a>
+{% endfor %}
+
+<h2>🖼 Images</h2>
+{% for f in images %}
+<a href="/uploads/images/{{ f }}" target="_blank">{{ f }}</a>
+{% endfor %}
+
+<h2>🎥 Videos</h2>
+{% for f in videos %}
+<a href="/uploads/videos/{{ f }}" target="_blank">{{ f }}</a>
+{% endfor %}
+
+<a href="/student_dashboard">← Back</a>
+
+</body>
+</html>

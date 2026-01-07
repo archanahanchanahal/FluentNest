@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Quiz Scores</title>
+    <style>
+        body {
+            font-family: Segoe UI;
+            background: #f4f7ff;
+            padding: 30px;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            border-collapse: collapse;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #667eea;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📊 My Quiz Scores</h2>
+
+<table>
+    <tr>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Date</th>
+    </tr>
+
+    {% for s in scores %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[2] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/student_dashboard">← Back to Dashboard</a>
+
+</body>
+</html>
